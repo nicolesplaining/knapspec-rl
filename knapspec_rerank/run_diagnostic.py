@@ -54,6 +54,9 @@ def main() -> None:
     ap.add_argument("--horizon", type=int, default=48, help="committed tokens per measured rollout")
     ap.add_argument("--repeats", type=int, default=3, help="rollouts per candidate (for noise estimate)")
     ap.add_argument("--max-windows-per-prompt", type=int, default=None)
+    ap.add_argument("--max-candidates", type=int, default=None,
+                    help="measure only a representative subset of this many candidates per window "
+                         "(keeps proxy top-1 + highest pred_tpt + budget spread); for long context")
     ap.add_argument("--coeffs", type=float, nargs=3, default=None,
                     help="c1 c2 c3 to skip profiling (required on CPU)")
     ap.add_argument("--out", type=str, required=True)
@@ -85,8 +88,11 @@ def main() -> None:
 
     if args.longctx is not None:
         from knapspec_rerank.longctx import build_longctx_prompts
-        prompts = build_longctx_prompts(tok, args.longctx, args.num_prompts, args.longctx_tokens)
-        print(f"[DATA] {len(prompts)} {args.longctx} prompts (~{args.longctx_tokens} tok each)")
+        prompts = build_longctx_prompts(tok, args.longctx,
+                                        args.start_idx + args.num_prompts, args.longctx_tokens)
+        prompts = prompts[args.start_idx:]  # honor start-idx to collect distinct docs
+        print(f"[DATA] {len(prompts)} {args.longctx} prompts (~{args.longctx_tokens} tok each, "
+              f"docs {args.start_idx}..{args.start_idx + len(prompts) - 1})")
     else:
         if args.dataset is None:
             ap.error("either --dataset or --longctx is required")
@@ -102,6 +108,7 @@ def main() -> None:
         sim_threshold=args.sim_threshold,
         horizon=args.horizon, repeats=args.repeats,
         max_windows=args.max_windows_per_prompt,
+        max_candidates=args.max_candidates,
     )
 
     out_path = Path(args.out)
@@ -119,14 +126,17 @@ def main() -> None:
                 )
             print(f"[{i + 1}/{len(prompts)}] generating (max {args.max_new_tokens} tok)...")
             t0 = time.perf_counter()
-            records = gen.generate(prompt=prompt, max_new_tokens=args.max_new_tokens)
+
+            def _write(rec, _i=i):
+                rec["prompt_idx"] = args.start_idx + _i
+                fh.write(json.dumps(rec) + "\n")
+                fh.flush()
+
+            records = gen.generate(prompt=prompt, max_new_tokens=args.max_new_tokens,
+                                   on_window=_write)
             dt = time.perf_counter() - t0
-            for r in records:
-                r["prompt_idx"] = args.start_idx + i
-                fh.write(json.dumps(r) + "\n")
-            fh.flush()
             n_windows += len(records)
-            print(f"    {len(records)} windows measured in {dt:.1f}s")
+            print(f"    {len(records)} windows measured in {dt:.1f}s", flush=True)
 
     print(f"[DONE] {n_windows} windows -> {out_path}")
 

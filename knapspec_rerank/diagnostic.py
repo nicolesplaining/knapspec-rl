@@ -22,11 +22,13 @@ _ACCUMULATE_STEPS = 5
 
 
 class RerankDiagnosticGenerator(KnapspecGenerator):
-    def __init__(self, *args, horizon: int = 48, repeats: int = 3, max_windows: Optional[int] = None, **kwargs):
+    def __init__(self, *args, horizon: int = 48, repeats: int = 3,
+                 max_windows: Optional[int] = None, max_candidates: Optional[int] = None, **kwargs):
         super().__init__(*args, **kwargs)
         self.horizon = int(horizon)
         self.repeats = int(repeats)
         self.max_windows = max_windows
+        self.max_candidates = max_candidates
         self.window_records: List[dict] = []
         self._pending_candidates: Optional[list] = None
 
@@ -34,11 +36,41 @@ class RerankDiagnosticGenerator(KnapspecGenerator):
         # Invoked from inside Knapspec.optimize via the candidate_callback hook.
         self._pending_candidates = candidates
 
+    def _subsample(self, candidates):
+        """Keep a representative subset when there are too many candidates to
+        measure all of them at long context. Always keeps the proxy top-1, the
+        highest-pred_tpt candidates, and an evenly-spaced spread across the
+        budget axis (so the extremes and the diversity are preserved). The
+        measured oracle is then a conservative lower bound on the true oracle."""
+        k = self.max_candidates
+        if not k or len(candidates) <= k:
+            return candidates
+        keep = {}  # id(skip_set tuple) -> candidate, dedup by budget_bin
+        def add(c):
+            keep[c["budget_bin"]] = c
+        for c in candidates:
+            if c["is_proxy_top1"]:
+                add(c)
+        for c in sorted(candidates, key=lambda c: c["pred_tpt"], reverse=True)[:max(2, k // 3)]:
+            add(c)
+        # evenly spaced across the (budget-ordered) list to fill the rest
+        ordered = sorted(candidates, key=lambda c: c["budget_bin"])
+        remaining = k - len(keep)
+        if remaining > 0:
+            step = max(1, len(ordered) // remaining)
+            for c in ordered[::step]:
+                if len(keep) >= k:
+                    break
+                add(c)
+        return list(keep.values())
+
     @torch.inference_mode()
     def _measure_window(self, candidates, input_ids, output_ids, past_kv, eos_ids):
         """Fork the current decoding state and measure real tok/s for every
         candidate config, `repeats` times each."""
         ctx_len = past_kv[0][0].shape[2]
+        pool_size = len(candidates)
+        candidates = self._subsample(candidates)
         per_candidate = []
         for c in candidates:
             samples = []
@@ -77,6 +109,7 @@ class RerankDiagnosticGenerator(KnapspecGenerator):
             "context_length": int(ctx_len),
             "generated_length": len(output_ids),
             "num_candidates": len(per_candidate),
+            "candidate_pool_size": pool_size,
             "horizon": self.horizon,
             "repeats": self.repeats,
             "candidates": per_candidate,
@@ -84,7 +117,7 @@ class RerankDiagnosticGenerator(KnapspecGenerator):
         self.window_records.append(record)
 
     @torch.inference_mode()
-    def generate(self, prompt: str, max_new_tokens: int = 1024, **_) -> List[dict]:
+    def generate(self, prompt: str, max_new_tokens: int = 1024, on_window=None, **_) -> List[dict]:
         # Fresh optimizer with the capture hook attached.
         self.knapspec_model = Knapspec(
             L=self.L, M=int(self.M), model=self.model,
@@ -140,6 +173,11 @@ class RerankDiagnosticGenerator(KnapspecGenerator):
                     self._pending_candidates, input_ids, output_ids, past_key_values, eos_ids
                 )
                 self._pending_candidates = None
+                rec = self.window_records[-1]
+                print(f"  [window] ctx={rec['context_length']} "
+                      f"ncand={rec['num_candidates']}/{rec['candidate_pool_size']}", flush=True)
+                if on_window is not None:
+                    on_window(rec)
                 if self.max_windows and len(self.window_records) >= self.max_windows:
                     break
 

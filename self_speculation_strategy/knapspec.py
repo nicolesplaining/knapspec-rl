@@ -278,7 +278,8 @@ class Knapspec:
         # `candidate_callback` does not change any decoding behavior; the chosen
         # skip_set above is still the proxy argmax.
         _cap_cb = getattr(self, "candidate_callback", None)
-        if _cap_cb is not None:
+        _selector = getattr(self, "candidate_selector", None)
+        if _cap_cb is not None or _selector is not None:
             candidates = []
             for idx, j in enumerate(valid_js):
                 ss = all_skip_sets[idx]
@@ -300,7 +301,15 @@ class Knapspec:
                     "budget_bin": int(j),
                     "is_proxy_top1": bool(idx == best_idx),
                 })
-            _cap_cb(candidates)
+            if _cap_cb is not None:
+                _cap_cb(candidates)
+            # A learned reranker may override the proxy top-1 choice. It returns
+            # the chosen skip_set (or None to keep the proxy pick). Decoding stays
+            # exact regardless of which candidate is chosen.
+            if _selector is not None:
+                chosen = _selector(candidates, past_key_values_length)
+                if chosen is not None:
+                    self.skip_set = list(chosen)
 
         # Housekeeping
         self.is_prefill_stage = False

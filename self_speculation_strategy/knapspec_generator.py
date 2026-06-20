@@ -56,7 +56,10 @@ class KnapspecGenerator:
         reference_output_ids: Optional[List[int]] = None,
     ) -> GenerationResult:
         self.knapspec_model = Knapspec(L=self.L, M=int(self.M), model=self.model, coefficients=self.coefficients, sim_threshold=self.sim_threshold)
-        
+        # Optional learned reranker (inert unless attached): overrides the proxy
+        # top-1 skip_set selection at each re-plan. Does not affect output.
+        self.knapspec_model.candidate_selector = getattr(self, "candidate_selector", None)
+
         enc = self.env.tok(prompt, return_tensors="pt")
         input_ids_list = enc["input_ids"][0].tolist()
         input_ids = torch.tensor([input_ids_list], device=self.env.model.device)
@@ -174,6 +177,36 @@ class KnapspecGenerator:
             avg_best_tpt=avg_best_tpt
         )
 
+    def _drift_gate(self, accumulate_steps, past_key_values):
+        """Exp #2: drift-triggered re-optimization. Instead of a fixed cadence,
+        re-optimize the skip-set only when acceptance has decayed since the last
+        optimization (i.e. the skip-set has gone stale). Bootstraps with one
+        initial optimization on the default early schedule. Inert unless
+        self.drift_reopt is set. Returns (accumulate_phase, optimization_phase)."""
+        st = getattr(self, "_drift_state", None)
+        if st is None:
+            st = self._drift_state = {"did_first": False, "accum_left": 0,
+                                      "base_acc": None, "rounds_since_opt": 0}
+        # bootstrap: one initial optimization on the default early schedule
+        if not st["did_first"]:
+            return (1 < self.step_count <= 1 + accumulate_steps), (self.step_count == 1 + accumulate_steps)
+        # mid-accumulation toward a triggered re-optimization
+        if st["accum_left"] > 0:
+            st["accum_left"] -= 1
+            return True, (st["accum_left"] == 0)
+        # stable: monitor acceptance drift vs the fresh post-opt baseline
+        st["rounds_since_opt"] += 1
+        hist = getattr(self, "_drift_acc_hist", [])
+        recent = (sum(hist[-8:]) / len(hist[-8:])) if len(hist) >= 3 else 1.0
+        if st["base_acc"] is None:
+            if st["rounds_since_opt"] >= 4 and len(hist) >= 4:
+                st["base_acc"] = recent  # capture fresh acceptance after re-opt
+            return False, False
+        if recent < st["base_acc"] - getattr(self, "drift_acc_drop", 0.08):
+            st["accum_left"] = accumulate_steps  # start accumulating; optimize when it hits 0
+            return True, False
+        return False, False
+
     def single_step_speculation(
         self,
         input_ids: torch.Tensor,
@@ -236,8 +269,11 @@ class KnapspecGenerator:
 
         # accumulate_steps = 10
         accumulate_steps = 5
-        accumulate_phase = (1 < (self.step_count % self.optimize_interval) <= (1 + accumulate_steps))
-        optimization_phase = ((self.step_count % self.optimize_interval) == (1 + accumulate_steps))
+        if getattr(self, "drift_reopt", False):
+            accumulate_phase, optimization_phase = self._drift_gate(accumulate_steps, past_key_values)
+        else:
+            accumulate_phase = (1 < (self.step_count % self.optimize_interval) <= (1 + accumulate_steps))
+            optimization_phase = ((self.step_count % self.optimize_interval) == (1 + accumulate_steps))
 
         # Draft phase
         draft_start = time.perf_counter()
@@ -418,12 +454,29 @@ class KnapspecGenerator:
                 cropped = hidden[:, :number_of_matches + 1, :].clone()
                 self.knapspec_model.cached_hidden_states[i][-1] = cropped
 
+        # Drift bookkeeping: track per-round acceptance for the drift trigger
+        if getattr(self, "drift_reopt", False):
+            nd = len(draft_output_ids)
+            if not hasattr(self, "_drift_acc_hist"):
+                self._drift_acc_hist = []
+            self._drift_acc_hist.append((number_of_matches / nd) if nd > 0 else 1.0)
+
         # Optimization phase with timing
         if optimization_phase:
             opt_start = time.perf_counter()
             self.knapspec_model.optimize(past_key_values=past_key_values)
             opt_end = time.perf_counter()
             self.total_optimization_time += (opt_end - opt_start)
+            if getattr(self, "drift_reopt", False) and hasattr(self, "_drift_state"):
+                self._drift_state["did_first"] = True
+                self._drift_state["base_acc"] = None  # recapture fresh baseline
+                self._drift_state["rounds_since_opt"] = 0
+
+        # --- KnapSpec-R1 top-k RL: per-round token count for window reward.
+        # Inert unless an on_round callback is attached. (The replan-time reward/
+        # update is handled in the candidate_selector via wall-clock at each call.)
+        if getattr(self, "on_round", None) is not None:
+            self.on_round(len(accepted_tokens))
 
         return (
             input_ids,
