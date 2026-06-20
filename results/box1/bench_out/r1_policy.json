@@ -1,0 +1,11 @@
+{
+  "bin_width": 512,
+  "default": "A0_default",
+  "table": {
+    "0": "A3_conservative",
+    "1": "A3_conservative",
+    "2": "A3_conservative",
+    "3": "A0_default",
+    "4": "A1_aggressive"
+  }
+}

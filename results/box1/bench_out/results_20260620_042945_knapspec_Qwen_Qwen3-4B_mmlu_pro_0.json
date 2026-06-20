@@ -1,0 +1,58 @@
+{
+  "meta": {
+    "model": "Qwen/Qwen3-4B",
+    "strategy": "knapspec",
+    "dataset": "mmlu_pro",
+    "num_samples": 1,
+    "max_new_tokens": 200,
+    "seed": 42,
+    "dtype": "torch.float16",
+    "temperature": 0.0,
+    "top_k": 50,
+    "top_p": 1.0,
+    "sample": false,
+    "compare_strategies_mode": false,
+    "gamma": 10,
+    "skip_budget": 8,
+    "optimize_interval": 64
+  },
+  "summary": {
+    "avg_tokens_per_sec": 32.60802334739182,
+    "avg_tokens_per_sec_micro": 32.60802334739182,
+    "avg_latency_sec": 6.133459788999971,
+    "avg_output_tokens": 200.0,
+    "avg_acceptance_rate": 0.6796116504854369,
+    "avg_tokens_per_layer": 0.014547570555717195,
+    "avg_draft_time": 3.0890932859999793,
+    "avg_verify_time": 1.5249542360000987,
+    "avg_optimization_time": 1.4119879359999459,
+    "avg_best_tpt_overall": 0.05726112621180488,
+    "avg_skip_overall": 28.0,
+    "avg_attn_skip_overall": 18.0,
+    "avg_mlp_skip_overall": 10.0,
+    "avg_accepted_length": 3.316666666666667
+  },
+  "samples": [
+    {
+      "idx": 0,
+      "sample_id": "0",
+      "prompt": "Question:\nThe symmetric group $S_n$ has $\n\\factorial{n}$ elements, hence it is not true that $S_{10}$ has 10 elements.\nFind the characteristic of the ring 2Z.\n\nOptions:\nA. 0\nB. 30\nC. 3\nD. 10\nE. 12\nF. 50\nG. 2\nH. 100\nI. 20\nJ. 5\n\nAnswer the question by selecting the correct option. Think step by step and then provide your final answer in the format: \"Answer: [OPTION]\".",
+      "prompt_tokens": 135,
+      "output_tokens": 200,
+      "total_tokens": 335,
+      "elapsed_sec": 6.133459788999971,
+      "tokens_per_sec": 32.60802334739182,
+      "text": " \n\nThe question is about the characteristic of the ring 2Z. Let me recall what the characteristic of a ring is. The characteristic of a ring is the smallest positive integer n such that n times the multiplicative identity of the ring is equal to zero. For example, in the ring of integers modulo n, the characteristic is n. \n\nNow, the ring in question is 2Z, which is the set of all even integers. So, 2Z is an additive group, and the ring structure is defined by the usual addition and multiplication of integers. \n\nWait, but the ring 2Z is a subring of the ring of integers Z. The characteristic of a ring is the smallest positive integer n such that n * 1 = 0 in the ring. So, in the case of 2Z, we need to find the smallest positive integer n such that n * 1 = 0 in 2Z. \n\nBut 1 is the multiplicative identity",
+      "acceptance_rate": 0.6796116504854369,
+      "tokens_per_layer": 0.014547570555717195,
+      "draft_time": 3.0890932859999793,
+      "verify_time": 1.5249542360000987,
+      "optimization_time": 1.4119879359999459,
+      "total_time": 6.132660979999969,
+      "avg_best_tpt": 0.05726112621180488,
+      "avg_skip": 28.0,
+      "avg_attn_skip": 18.0,
+      "avg_mlp_skip": 10.0
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+2026-06-20 09:52:32.716857: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-06-20 09:52:32.728580: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:467] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1781949152.743316    6786 cuda_dnn.cc:8579] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1781949152.747892    6786 cuda_blas.cc:1407] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+W0000 00:00:1781949152.759179    6786 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1781949152.759197    6786 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1781949152.759199    6786 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1781949152.759200    6786 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+2026-06-20 09:52:32.762327: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX512F AVX512_VNNI AVX512_BF16 AVX512_FP16 AVX_VNNI, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+[ENV] device=cuda, dtype=torch.float16
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:00<00:02,  1.63it/s]Loading checkpoint shards:  40%|████      | 2/5 [00:01<00:01,  1.64it/s]Loading checkpoint shards:  60%|██████    | 3/5 [00:01<00:01,  1.66it/s]Loading checkpoint shards:  80%|████████  | 4/5 [00:02<00:00,  1.79it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:02<00:00,  2.36it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:02<00:00,  2.01it/s]
+[PROFILE] using provided coefficients (0.203932, 7.79477e-05, 0.348216)
+[DATA] 3 govreport prompts (~8000 tok each, docs 50..52)
+[1/3] generating (max 300 tok)...
+[Knapspec] New skip set [0, 0, 1, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+skips 7 attn_skips 5 mlp_skips 2 best_cos_avg 0.9938 best_alpha 1.0000 best_tpt 0.0267 past_len 8020
+[OPT STATS] Duration: 2.0241s
+[OPT STATS] Total Forward Branches: 5630
+[OPT STATS] g[-1] entries: 109
+[OPT STATS] Avg g entries per layer: 80.83
+  [window] ctx=8020 ncand=20/109
+[Knapspec] New skip set [0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+skips 7 attn_skips 4 mlp_skips 3 best_cos_avg 0.9925 best_alpha 1.0000 best_tpt 0.0260 past_len 8149
+[OPT STATS] Duration: 1.6288s
+[OPT STATS] Total Forward Branches: 5627
+[OPT STATS] g[-1] entries: 109
+[OPT STATS] Avg g entries per layer: 80.79
+  [window] ctx=8149 ncand=20/109
+[Knapspec] New skip set [0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 0, 1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0]
+skips 28 attn_skips 18 mlp_skips 10 best_cos_avg 0.9357 best_alpha 0.7692 best_tpt 0.0267 past_len 8245
+[OPT STATS] Duration: 1.0908s
+[OPT STATS] Total Forward Branches: 5631
+[OPT STATS] g[-1] entries: 109
+[OPT STATS] Avg g entries per layer: 80.85
+  [window] ctx=8245 ncand=20/109
+    3 windows measured in 445.1s
+[2/3] generating (max 300 tok)...
+[Knapspec] New skip set [0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 1, 1, 0, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0]
+skips 19 attn_skips 12 mlp_skips 7 best_cos_avg 0.9596 best_alpha 0.9167 best_tpt 0.0273 past_len 8010
+[OPT STATS] Duration: 1.5072s
+[OPT STATS] Total Forward Branches: 5631
+[OPT STATS] g[-1] entries: 109
+[OPT STATS] Avg g entries per layer: 80.85
+  [window] ctx=8010 ncand=20/109
+[Knapspec] New skip set [0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 0, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0]
+skips 31 attn_skips 17 mlp_skips 14 best_cos_avg 0.8850 best_alpha 0.8400 best_tpt 0.0286 past_len 8134
+[OPT STATS] Duration: 1.5365s
+[OPT STATS] Total Forward Branches: 5633
+[OPT STATS] g[-1] entries: 109
+[OPT STATS] Avg g entries per layer: 80.87
+  [window] ctx=8134 ncand=20/109
+[Knapspec] New skip set [0, 0, 1, 0, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0]
+skips 27 attn_skips 15 mlp_skips 12 best_cos_avg 0.9286 best_alpha 0.9286 best_tpt 0.0300 past_len 8202
+[OPT STATS] Duration: 1.1014s
+[OPT STATS] Total Forward Branches: 5631
+[OPT STATS] g[-1] entries: 109
+[OPT STATS] Avg g entries per layer: 80.85
+  [window] ctx=8202 ncand=20/109
+    3 windows measured in 423.3s
+[3/3] generating (max 300 tok)...
+[Knapspec] New skip set [0, 0, 0, 1, 0, 1, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+skips 18 attn_skips 12 mlp_skips 6 best_cos_avg 0.9688 best_alpha 0.9412 best_tpt 0.0280 past_len 7998
+[OPT STATS] Duration: 1.2247s
+[OPT STATS] Total Forward Branches: 5632
+[OPT STATS] g[-1] entries: 109
+[OPT STATS] Avg g entries per layer: 80.86
+  [window] ctx=7998 ncand=20/109
+[Knapspec] New skip set [0, 0, 0, 0, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0]
+skips 15 attn_skips 10 mlp_skips 5 best_cos_avg 0.9790 best_alpha 1.0000 best_tpt 0.0309 past_len 8099
+[OPT STATS] Duration: 1.1848s
+[OPT STATS] Total Forward Branches: 5630
+[OPT STATS] g[-1] entries: 109
+[OPT STATS] Avg g entries per layer: 80.83
+  [window] ctx=8099 ncand=20/109
+[Knapspec] New skip set [0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+skips 9 attn_skips 7 mlp_skips 2 best_cos_avg 0.9943 best_alpha 1.0000 best_tpt 0.0278 past_len 8190
+[OPT STATS] Duration: 0.9904s
+[OPT STATS] Total Forward Branches: 5630
+[OPT STATS] g[-1] entries: 109
+[OPT STATS] Avg g entries per layer: 80.83
+  [window] ctx=8190 ncand=20/109
+    3 windows measured in 434.6s
+[DONE] 9 windows -> knapspec_rerank/out/fw_192.jsonl

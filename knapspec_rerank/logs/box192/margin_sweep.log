@@ -1,0 +1,46 @@
+##### MARGIN 0.05 #####
+[SELECTOR] margin=0.05
+  prompt50: baseline  18.46  reranker  20.30 tok/s  speedup  +9.9%  identical_output=False
+  prompt51: baseline  19.15  reranker  20.11 tok/s  speedup  +5.0%  identical_output=True
+  prompt52: baseline  20.15  reranker  18.66 tok/s  speedup  -7.4%  identical_output=False
+  prompt53: baseline  20.00  reranker  19.78 tok/s  speedup  -1.1%  identical_output=True
+  prompt54: baseline  19.42  reranker  18.84 tok/s  speedup  -3.0%  identical_output=True
+  prompt55: baseline  21.08  reranker  20.71 tok/s  speedup  -1.7%  identical_output=True
+  prompt56: baseline  19.41  reranker  18.30 tok/s  speedup  -5.7%  identical_output=True
+  prompt57: baseline  21.53  reranker  19.81 tok/s  speedup  -8.0%  identical_output=True
+  prompt58: baseline  18.34  reranker  17.05 tok/s  speedup  -7.0%  identical_output=True
+  prompt59: baseline  20.05  reranker  19.45 tok/s  speedup  -3.0%  identical_output=True
+  prompt60: baseline  19.20  reranker  19.68 tok/s  speedup  +2.5%  identical_output=True
+  prompt61: baseline  19.47  reranker  19.10 tok/s  speedup  -1.9%  identical_output=True
+[RESULT] baseline 19.69 tok/s  ->  reranker 19.31 tok/s  = -1.9% realized speedup over 12 held-out prompts
+##### MARGIN 0.10 #####
+[SELECTOR] margin=0.1
+  prompt50: baseline  18.62  reranker  19.24 tok/s  speedup  +3.3%  identical_output=True
+  prompt51: baseline  19.26  reranker  19.33 tok/s  speedup  +0.3%  identical_output=True
+  prompt52: baseline  20.33  reranker  20.30 tok/s  speedup  -0.2%  identical_output=True
+  prompt53: baseline  20.17  reranker  20.52 tok/s  speedup  +1.7%  identical_output=True
+  prompt54: baseline  19.42  reranker  19.82 tok/s  speedup  +2.1%  identical_output=True
+  prompt55: baseline  21.28  reranker  19.96 tok/s  speedup  -6.2%  identical_output=True
+  prompt56: baseline  19.64  reranker  19.58 tok/s  speedup  -0.3%  identical_output=True
+  prompt57: baseline  21.74  reranker  21.71 tok/s  speedup  -0.1%  identical_output=True
+  prompt58: baseline  18.35  reranker  18.81 tok/s  speedup  +2.5%  identical_output=True
+  prompt59: baseline  20.22  reranker  20.20 tok/s  speedup  -0.1%  identical_output=True
+  prompt60: baseline  19.38  reranker  19.60 tok/s  speedup  +1.1%  identical_output=True
+  prompt61: baseline  19.50  reranker  19.96 tok/s  speedup  +2.3%  identical_output=True
+[RESULT] baseline 19.83 tok/s  ->  reranker 19.92 tok/s  = +0.5% realized speedup over 12 held-out prompts
+##### MARGIN 0.20 #####
+[SELECTOR] margin=0.2
+  prompt50: baseline  18.45  reranker  19.05 tok/s  speedup  +3.3%  identical_output=True
+  prompt51: baseline  19.15  reranker  19.34 tok/s  speedup  +1.0%  identical_output=True
+  prompt52: baseline  20.10  reranker  20.19 tok/s  speedup  +0.4%  identical_output=True
+  prompt53: baseline  19.95  reranker  20.12 tok/s  speedup  +0.9%  identical_output=True
+  prompt54: baseline  19.21  reranker  19.59 tok/s  speedup  +2.0%  identical_output=True
+  prompt55: baseline  21.00  reranker  21.11 tok/s  speedup  +0.5%  identical_output=True
+  prompt56: baseline  19.41  reranker  19.40 tok/s  speedup  -0.1%  identical_output=True
+  prompt57: baseline  21.50  reranker  21.52 tok/s  speedup  +0.1%  identical_output=True
+  prompt58: baseline  18.17  reranker  18.30 tok/s  speedup  +0.7%  identical_output=True
+  prompt59: baseline  20.01  reranker  19.98 tok/s  speedup  -0.1%  identical_output=True
+  prompt60: baseline  19.19  reranker  19.38 tok/s  speedup  +1.0%  identical_output=True
+  prompt61: baseline  19.42  reranker  19.49 tok/s  speedup  +0.4%  identical_output=True
+[RESULT] baseline 19.63 tok/s  ->  reranker 19.79 tok/s  = +0.8% realized speedup over 12 held-out prompts
+MARGIN_SWEEP_DONE

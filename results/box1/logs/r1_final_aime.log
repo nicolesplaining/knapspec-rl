@@ -1,0 +1,330 @@
+/usr/lib/python3/dist-packages/scipy/__init__.py:146: UserWarning: A NumPy version >=1.17.3 and <1.25.0 is required for this version of SciPy (detected version 1.26.4
+  warnings.warn(f"A NumPy version >={np_minversion} and <{np_maxversion}"
+2026-06-20 08:59:23.624891: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-06-20 08:59:23.637296: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:467] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1781945963.652867   24401 cuda_dnn.cc:8579] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1781945963.658415   24401 cuda_blas.cc:1407] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+W0000 00:00:1781945963.670581   24401 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1781945963.670601   24401 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1781945963.670603   24401 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1781945963.670605   24401 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+2026-06-20 08:59:23.674080: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX512F AVX512_VNNI AVX512_BF16 AVX512_FP16 AVX_VNNI, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:01,  1.56it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:01<00:00,  1.56it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:01<00:00,  2.31it/s]
+[Profiling] Profiling model on device: cuda:0...
+[Profiling] Detected: heads=32, kv_heads=8, head_dim=128
+[Profiling] Starting measurement loop...
+[Profiling] Done. c_1=0.125427, c_2=7.785611e-05, c_3=0.356285
+seq_lengths = [1000, 2000, 3000, 4000, 5000, 6000, 7000, 8000, 9000, 10000, 11000, 12000, 13000, 14000, 15000, 16000, 17000, 18000, 19000, 20000, 21000, 22000, 23000, 24000, 25000]
+attn_times = [0.45823679864406586, 0.5303520053625107, 0.57849600315094, 0.652291202545166, 0.74028480052948, 0.80245441198349, 0.9421344041824341, 0.9682016015052796, 1.0429247856140136, 1.1313760042190553, 1.2174496173858642, 1.2920576095581056, 1.3596896052360534, 1.456105601787567, 1.5202335834503173, 1.591209590435028, 1.670092809200287, 1.7608992218971253, 1.8262943983078004, 1.9104031801223755, 1.9863615870475768, 2.068982410430908, 2.1418944120407106, 2.2321183681488037, 2.329804801940918]
+mlp_times = [0.124873598664999, 0.12580159902572632, 0.12454400062561036, 0.12536959871649742, 0.12472319975495338, 0.12429440096020698, 0.12577279880642891, 0.12436159998178482, 0.12804160118103028, 0.12459200024604797, 0.12532800063490868, 0.1250656008720398, 0.12431040033698082, 0.12693759873509408, 0.12615679949522018, 0.12489279955625535, 0.12530240118503572, 0.12504319846630096, 0.12566399946808815, 0.12535999938845635, 0.1253248006105423, 0.12570240050554277, 0.12588799968361855, 0.12521599903702735, 0.12711360156536103]
+[PROFILE] (0.1254271999001503, 7.785611038712355e-05, 0.3562845175564287)
+[DATA] 8 held-out prompts (start=0)
+[Knapspec] New skip set [0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+skips 14 attn_skips 10 mlp_skips 4 best_cos_avg 0.9805 best_alpha 0.9500 best_tpt 0.0631 past_len 195
+[OPT STATS] Duration: 1.3494s
+[OPT STATS] Total Forward Branches: 3769
+[OPT STATS] g[-1] entries: 73
+[OPT STATS] Avg g entries per layer: 54.11
+[Knapspec] New skip set [0, 0, 0, 0, 1, 1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 1, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0]
+skips 29 attn_skips 18 mlp_skips 11 best_cos_avg 0.8574 best_alpha 0.8333 best_tpt 0.0636 past_len 591
+[OPT STATS] Duration: 1.1145s
+[OPT STATS] Total Forward Branches: 3773
+[OPT STATS] g[-1] entries: 73
+[OPT STATS] Avg g entries per layer: 54.17
+[Knapspec] New skip set [0, 0, 0, 1, 1, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0]
+skips 17 attn_skips 15 mlp_skips 2 best_cos_avg 0.6862 best_alpha 1.0000 best_tpt 0.0737 past_len 893
+[OPT STATS] Duration: 0.9397s
+[OPT STATS] Total Forward Branches: 3781
+[OPT STATS] g[-1] entries: 73
+[OPT STATS] Avg g entries per layer: 54.28
+Average Skip_num 20.0
+[TIMING] Draft: 16.913s (68.6%)
+[TIMING] Verify: 4.332s (17.6%)
+[TIMING] Optimization: 3.406s (13.8%)
+[TIMING] D+V+O measured: 24.652s / Total: 24.834s
+[Knapspec] New skip set [0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+skips 14 attn_skips 10 mlp_skips 4 best_cos_avg 0.9805 best_alpha 0.9500 best_tpt 0.0631 past_len 195
+[OPT STATS] Duration: 0.8313s
+[OPT STATS] Total Forward Branches: 3769
+[OPT STATS] g[-1] entries: 73
+[OPT STATS] Avg g entries per layer: 54.11
+[Knapspec] New skip set [0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 1, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+skips 22 attn_skips 13 mlp_skips 9 best_cos_avg 0.9177 best_alpha 1.0000 best_tpt 0.0781 past_len 489
+[OPT STATS] Duration: 1.1431s
+[OPT STATS] Total Forward Branches: 3780
+[OPT STATS] g[-1] entries: 73
+[OPT STATS] Avg g entries per layer: 54.27
+[Knapspec] New skip set [0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0]
+skips 23 attn_skips 16 mlp_skips 7 best_cos_avg 0.8213 best_alpha 1.0000 best_tpt 0.0802 past_len 824
+[OPT STATS] Duration: 1.0357s
+[OPT STATS] Total Forward Branches: 3780
+[OPT STATS] g[-1] entries: 73
+[OPT STATS] Avg g entries per layer: 54.27
+[Knapspec] New skip set [0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0]
+skips 28 attn_skips 19 mlp_skips 9 best_cos_avg 0.8043 best_alpha 0.9524 best_tpt 0.0711 past_len 1109
+[OPT STATS] Duration: 1.1660s
+[OPT STATS] Total Forward Branches: 4707
+[OPT STATS] g[-1] entries: 91
+[OPT STATS] Avg g entries per layer: 67.58
+Average Skip_num 21.75
+[TIMING] Draft: 13.529s (60.2%)
+[TIMING] Verify: 4.764s (21.2%)
+[TIMING] Optimization: 4.180s (18.6%)
+[TIMING] D+V+O measured: 22.473s / Total: 22.542s
+[Knapspec] New skip set [0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+skips 14 attn_skips 10 mlp_skips 4 best_cos_avg 0.9805 best_alpha 0.9500 best_tpt 0.0631 past_len 195
+[OPT STATS] Duration: 0.8323s
+[OPT STATS] Total Forward Branches: 3769
+[OPT STATS] g[-1] entries: 73
+[OPT STATS] Avg g entries per layer: 54.11
+Average Skip_num 14.0
+[TIMING] Draft: 16.664s (80.3%)
+[TIMING] Verify: 3.261s (15.7%)
+[TIMING] Optimization: 0.833s (4.0%)
+[TIMING] D+V+O measured: 20.758s / Total: 20.806s
+[Knapspec] New skip set [0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+skips 14 attn_skips 10 mlp_skips 4 best_cos_avg 0.9805 best_alpha 0.9500 best_tpt 0.0631 past_len 195
+[OPT STATS] Duration: 0.8223s
+[OPT STATS] Total Forward Branches: 3769
+[OPT STATS] g[-1] entries: 73
+[OPT STATS] Avg g entries per layer: 54.11
+Average Skip_num 14.0
+[TIMING] Draft: 14.838s (73.2%)
+[TIMING] Verify: 4.613s (22.8%)
+[TIMING] Optimization: 0.823s (4.1%)
+[TIMING] D+V+O measured: 20.275s / Total: 20.332s
+P0  A0_default=39.6  gamma_only=43.6  interval_only=47.2  combined=48.3
+[Knapspec] New skip set [0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0]
+skips 19 attn_skips 13 mlp_skips 6 best_cos_avg 0.8932 best_alpha 0.9767 best_tpt 0.0713 past_len 192
+[OPT STATS] Duration: 1.6015s
+[OPT STATS] Total Forward Branches: 3775
+[OPT STATS] g[-1] entries: 73
+[OPT STATS] Avg g entries per layer: 54.20
+[Knapspec] New skip set [0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 1, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0]
+skips 29 attn_skips 15 mlp_skips 14 best_cos_avg 0.9141 best_alpha 0.6667 best_tpt 0.0565 past_len 437
+[OPT STATS] Duration: 0.8654s
+[OPT STATS] Total Forward Branches: 3779
+[OPT STATS] g[-1] entries: 73
+[OPT STATS] Avg g entries per layer: 54.25
+[Knapspec] New skip set [0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0]
+skips 26 attn_skips 16 mlp_skips 10 best_cos_avg 0.8672 best_alpha 1.0000 best_tpt 0.0840 past_len 695
+[OPT STATS] Duration: 1.1487s
+[OPT STATS] Total Forward Branches: 3783
+[OPT STATS] g[-1] entries: 73
+[OPT STATS] Avg g entries per layer: 54.31
+[Knapspec] New skip set [0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 1, 1, 1, 1, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+skips 17 attn_skips 12 mlp_skips 5 best_cos_avg 0.9395 best_alpha 1.0000 best_tpt 0.0691 past_len 919
+[OPT STATS] Duration: 0.9068s
+[OPT STATS] Total Forward Branches: 3777
+[OPT STATS] g[-1] entries: 73
+[OPT STATS] Avg g entries per layer: 54.23
+[Knapspec] New skip set [0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 1, 1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+skips 21 attn_skips 11 mlp_skips 10 best_cos_avg 0.9774 best_alpha 1.0000 best_tpt 0.0666 past_len 1284
+[OPT STATS] Duration: 1.0464s
+[OPT STATS] Total Forward Branches: 4709
+[OPT STATS] g[-1] entries: 91
+[OPT STATS] Avg g entries per layer: 67.61
+[Knapspec] New skip set [0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 0, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+skips 29 attn_skips 17 mlp_skips 12 best_cos_avg 0.9120 best_alpha 0.8519 best_tpt 0.0566 past_len 1500
+[OPT STATS] Duration: 1.3277s
+[OPT STATS] Total Forward Branches: 4704
+[OPT STATS] g[-1] entries: 91
+[OPT STATS] Avg g entries per layer: 67.54
+[Knapspec] New skip set [0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+skips 14 attn_skips 10 mlp_skips 4 best_cos_avg 0.9674 best_alpha 1.0000 best_tpt 0.0585 past_len 1743
+[OPT STATS] Duration: 1.1815s
+[OPT STATS] Total Forward Branches: 4707
+[OPT STATS] g[-1] entries: 91
+[OPT STATS] Avg g entries per layer: 67.58
+[Knapspec] New skip set [0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 0, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0]
+skips 22 attn_skips 14 mlp_skips 8 best_cos_avg 0.9564 best_alpha 1.0000 best_tpt 0.0648 past_len 2109
+[OPT STATS] Duration: 1.3132s
+[OPT STATS] Total Forward Branches: 4707
+[OPT STATS] g[-1] entries: 91
+[OPT STATS] Avg g entries per layer: 67.58
+Average Skip_num 22.125
+[TIMING] Draft: 31.297s (60.3%)
+[TIMING] Verify: 11.242s (21.6%)
+[TIMING] Optimization: 9.400s (18.1%)
+[TIMING] D+V+O measured: 51.939s / Total: 52.080s
+[Knapspec] New skip set [0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0]
+skips 23 attn_skips 16 mlp_skips 7 best_cos_avg 0.8622 best_alpha 0.9643 best_tpt 0.0752 past_len 177
+[OPT STATS] Duration: 1.0130s
+[OPT STATS] Total Forward Branches: 3772
+[OPT STATS] g[-1] entries: 73
+[OPT STATS] Avg g entries per layer: 54.15
+[Knapspec] New skip set [0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 1, 0, 0, 0, 1, 0, 1, 1, 0, 0, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+skips 21 attn_skips 14 mlp_skips 7 best_cos_avg 0.9699 best_alpha 1.0000 best_tpt 0.0798 past_len 411
+[OPT STATS] Duration: 0.6542s
+[OPT STATS] Total Forward Branches: 3780
+[OPT STATS] g[-1] entries: 73
+[OPT STATS] Avg g entries per layer: 54.27
+[Knapspec] New skip set [0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0]
+skips 24 attn_skips 15 mlp_skips 9 best_cos_avg 0.8270 best_alpha 1.0000 best_tpt 0.0813 past_len 634
+[OPT STATS] Duration: 1.0220s
+[OPT STATS] Total Forward Branches: 3782
+[OPT STATS] g[-1] entries: 73
+[OPT STATS] Avg g entries per layer: 54.30
+[Knapspec] New skip set [0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 0, 1, 1, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0]
+skips 18 attn_skips 16 mlp_skips 2 best_cos_avg 0.8794 best_alpha 0.8750 best_tpt 0.0587 past_len 822
+[OPT STATS] Duration: 0.8572s
+[OPT STATS] Total Forward Branches: 3779
+[OPT STATS] g[-1] entries: 73
+[OPT STATS] Avg g entries per layer: 54.25
+[Knapspec] New skip set [0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+skips 16 attn_skips 11 mlp_skips 5 best_cos_avg 0.9675 best_alpha 1.0000 best_tpt 0.0655 past_len 1108
+[OPT STATS] Duration: 1.2618s
+[OPT STATS] Total Forward Branches: 4710
+[OPT STATS] g[-1] entries: 91
+[OPT STATS] Avg g entries per layer: 67.62
+[Knapspec] New skip set [0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0]
+skips 19 attn_skips 14 mlp_skips 5 best_cos_avg 0.9708 best_alpha 0.9333 best_tpt 0.0570 past_len 1374
+[OPT STATS] Duration: 0.9220s
+[OPT STATS] Total Forward Branches: 4707
+[OPT STATS] g[-1] entries: 91
+[OPT STATS] Avg g entries per layer: 67.58
+[Knapspec] New skip set [0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0]
+skips 28 attn_skips 16 mlp_skips 12 best_cos_avg 0.8588 best_alpha 0.9259 best_tpt 0.0600 past_len 1590
+[OPT STATS] Duration: 1.2342s
+[OPT STATS] Total Forward Branches: 4707
+[OPT STATS] g[-1] entries: 91
+[OPT STATS] Avg g entries per layer: 67.58
+[Knapspec] New skip set [0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+skips 17 attn_skips 13 mlp_skips 4 best_cos_avg 0.9814 best_alpha 1.0000 best_tpt 0.0628 past_len 1855
+[OPT STATS] Duration: 0.9331s
+[OPT STATS] Total Forward Branches: 4711
+[OPT STATS] g[-1] entries: 91
+[OPT STATS] Avg g entries per layer: 67.63
+[Knapspec] New skip set [0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 1, 0, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0]
+skips 25 attn_skips 16 mlp_skips 9 best_cos_avg 0.9200 best_alpha 1.0000 best_tpt 0.0700 past_len 2088
+[OPT STATS] Duration: 1.0273s
+[OPT STATS] Total Forward Branches: 4710
+[OPT STATS] g[-1] entries: 91
+[OPT STATS] Avg g entries per layer: 67.62
+Average Skip_num 21.22222222222222
+[TIMING] Draft: 26.951s (55.3%)
+[TIMING] Verify: 12.810s (26.3%)
+[TIMING] Optimization: 8.935s (18.3%)
+[TIMING] D+V+O measured: 48.696s / Total: 48.839s
+[Knapspec] New skip set [0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0]
+skips 19 attn_skips 13 mlp_skips 6 best_cos_avg 0.8932 best_alpha 0.9767 best_tpt 0.0713 past_len 192
+[OPT STATS] Duration: 1.3831s
+[OPT STATS] Total Forward Branches: 3775
+[OPT STATS] g[-1] entries: 73
+[OPT STATS] Avg g entries per layer: 54.20
+[Knapspec] New skip set [0, 0, 0, 0, 1, 0, 1, 1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+skips 21 attn_skips 16 mlp_skips 5 best_cos_avg 0.9575 best_alpha 1.0000 best_tpt 0.0738 past_len 1343
+[OPT STATS] Duration: 0.9577s
+[OPT STATS] Total Forward Branches: 4706
+[OPT STATS] g[-1] entries: 91
+[OPT STATS] Avg g entries per layer: 67.56
+Average Skip_num 20.0
+[TIMING] Draft: 29.740s (69.5%)
+[TIMING] Verify: 10.713s (25.0%)
+[TIMING] Optimization: 2.343s (5.5%)
+[TIMING] D+V+O measured: 42.796s / Total: 42.901s
+[Knapspec] New skip set [0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0]
+skips 23 attn_skips 16 mlp_skips 7 best_cos_avg 0.8622 best_alpha 0.9643 best_tpt 0.0752 past_len 177
+[OPT STATS] Duration: 1.0126s
+[OPT STATS] Total Forward Branches: 3772
+[OPT STATS] g[-1] entries: 73
+[OPT STATS] Avg g entries per layer: 54.15
+[Knapspec] New skip set [0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0]
+skips 18 attn_skips 12 mlp_skips 6 best_cos_avg 0.8942 best_alpha 1.0000 best_tpt 0.0677 past_len 1136
+[OPT STATS] Duration: 1.2426s
+[OPT STATS] Total Forward Branches: 4709
+[OPT STATS] g[-1] entries: 91
+[OPT STATS] Avg g entries per layer: 67.61
+[Knapspec] New skip set [0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0, 1, 0, 1, 0, 1, 0, 1, 1, 0, 1, 0, 1, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0]
+skips 30 attn_skips 19 mlp_skips 11 best_cos_avg 0.9238 best_alpha 0.8750 best_tpt 0.0559 past_len 2112
+[OPT STATS] Duration: 0.9381s
+[OPT STATS] Total Forward Branches: 4706
+[OPT STATS] g[-1] entries: 91
+[OPT STATS] Avg g entries per layer: 67.56
+Average Skip_num 23.666666666666668
+[TIMING] Draft: 26.878s (62.9%)
+[TIMING] Verify: 12.660s (29.6%)
+[TIMING] Optimization: 3.197s (7.5%)
+[TIMING] D+V+O measured: 42.735s / Total: 42.856s
+P1  A0_default=39.3  gamma_only=41.9  interval_only=47.7  combined=47.8
+[Knapspec] New skip set [0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+skips 15 attn_skips 10 mlp_skips 5 best_cos_avg 0.9725 best_alpha 1.0000 best_tpt 0.0730 past_len 151
+[OPT STATS] Duration: 1.1541s
+[OPT STATS] Total Forward Branches: 3768
+[OPT STATS] g[-1] entries: 73
+[OPT STATS] Avg g entries per layer: 54.10
+[Knapspec] New skip set [0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 1, 0, 0, 0, 0, 1, 1, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+skips 14 attn_skips 9 mlp_skips 5 best_cos_avg 0.9773 best_alpha 1.0000 best_tpt 0.0687 past_len 394
+[OPT STATS] Duration: 1.0017s
+[OPT STATS] Total Forward Branches: 3777
+[OPT STATS] g[-1] entries: 73
+[OPT STATS] Avg g entries per layer: 54.23
+[Knapspec] New skip set [0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 0, 1, 1, 0, 1, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0]
+skips 32 attn_skips 20 mlp_skips 12 best_cos_avg 0.9398 best_alpha 0.8000 best_tpt 0.0645 past_len 584
+[OPT STATS] Duration: 0.7093s
+[OPT STATS] Total Forward Branches: 3777
+[OPT STATS] g[-1] entries: 73
+[OPT STATS] Avg g entries per layer: 54.23
+[Knapspec] New skip set [0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 0, 1, 1, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0, 0, 0]
+skips 31 attn_skips 20 mlp_skips 11 best_cos_avg 0.9297 best_alpha 0.7500 best_tpt 0.0601 past_len 723
+[OPT STATS] Duration: 0.7199s
+[OPT STATS] Total Forward Branches: 3779
+[OPT STATS] g[-1] entries: 73
+[OPT STATS] Avg g entries per layer: 54.25
+[Knapspec] New skip set [0, 0, 0, 1, 1, 1, 0, 0, 1, 0, 0, 0, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 0, 1, 0, 1, 1, 0, 1, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0]
+skips 33 attn_skips 19 mlp_skips 14 best_cos_avg 0.9203 best_alpha 1.0000 best_tpt 0.0946 past_len 911
+[OPT STATS] Duration: 0.7194s
+[OPT STATS] Total Forward Branches: 3779
+[OPT STATS] g[-1] entries: 73
+[OPT STATS] Avg g entries per layer: 54.25
+[Knapspec] New skip set [0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0]
+skips 27 attn_skips 16 mlp_skips 11 best_cos_avg 0.9348 best_alpha 1.0000 best_tpt 0.0763 past_len 1511
+[OPT STATS] Duration: 1.9263s
+[OPT STATS] Total Forward Branches: 4706
+[OPT STATS] g[-1] entries: 91
+[OPT STATS] Avg g entries per layer: 67.56
+[Knapspec] New skip set [0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0, 0, 0]
+skips 30 attn_skips 18 mlp_skips 12 best_cos_avg 0.8795 best_alpha 1.0000 best_tpt 0.0769 past_len 2121
+[OPT STATS] Duration: 2.0048s
+[OPT STATS] Total Forward Branches: 4706
+[OPT STATS] g[-1] entries: 91
+[OPT STATS] Avg g entries per layer: 67.56
+Average Skip_num 26.0
+[TIMING] Draft: 25.243s (59.3%)
+[TIMING] Verify: 9.056s (21.3%)
+[TIMING] Optimization: 8.243s (19.4%)
+[TIMING] D+V+O measured: 42.542s / Total: 42.653s
+[Knapspec] New skip set [0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 1, 1, 0, 0, 0, 0]
+skips 28 attn_skips 17 mlp_skips 11 best_cos_avg 0.7769 best_alpha 0.8333 best_tpt 0.0666 past_len 136
+[OPT STATS] Duration: 0.8129s
+[OPT STATS] Total Forward Branches: 3766
+[OPT STATS] g[-1] entries: 73
+[OPT STATS] Avg g entries per layer: 54.07
+[Knapspec] New skip set [0, 0, 0, 1, 1, 1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 1, 1, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 1, 1, 1, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0]
+skips 28 attn_skips 18 mlp_skips 10 best_cos_avg 0.8936 best_alpha 0.9375 best_tpt 0.0753 past_len 305
+[OPT STATS] Duration: 0.7356s
+[OPT STATS] Total Forward Branches: 3774
+[OPT STATS] g[-1] entries: 73
+[OPT STATS] Avg g entries per layer: 54.18
+[Knapspec] New skip set [0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+skips 12 attn_skips 9 mlp_skips 3 best_cos_avg 0.9948 best_alpha 1.0000 best_tpt 0.0668 past_len 468
+[OPT STATS] Duration: 0.6382s
+[OPT STATS] Total Forward Branches: 3779
+[OPT STATS] g[-1] entries: 73
+[OPT STATS] Avg g entries per layer: 54.25
+[Knapspec] New skip set [0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+skips 24 attn_skips 12 mlp_skips 12 best_cos_avg 0.9800 best_alpha 1.0000 best_tpt 0.0761 past_len 657
+[OPT STATS] Duration: 0.7854s
+[OPT STATS] Total Forward Branches: 3779
+[OPT STATS] g[-1] entries: 73
+[OPT STATS] Avg g entries per layer: 54.25
+[Knapspec] New skip set [0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1, 1, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 0, 0, 0, 0, 0, 0]
+skips 31 attn_skips 18 mlp_skips 13 best_cos_avg 0.9198 best_alpha 1.0000 best_tpt 0.0905 past_len 882
+[OPT STATS] Duration: 0.9002s
+[OPT STATS] Total Forward Branches: 3779
+[OPT STATS] g[-1] entries: 73
+[OPT STATS] Avg g entries per layer: 54.25
+[Knapspec] New skip set [0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0, 1, 0, 1, 0, 0, 1, 1, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0]
+skips 26 attn_skips 15 mlp_skips 11 

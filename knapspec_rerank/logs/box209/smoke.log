@@ -1,0 +1,33 @@
+2026-06-20 06:28:13.878249: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-06-20 06:28:13.889995: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:467] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1781936893.904555    3618 cuda_dnn.cc:8579] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1781936893.909128    3618 cuda_blas.cc:1407] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+W0000 00:00:1781936893.920430    3618 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1781936893.920449    3618 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1781936893.920452    3618 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1781936893.920453    3618 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+2026-06-20 06:28:13.923564: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX512F AVX512_VNNI AVX512_BF16 AVX512_FP16 AVX_VNNI, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+[ENV] device=cuda, dtype=torch.float16
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Fetching 3 files:  33%|███▎      | 1/3 [00:10<00:21, 10.99s/it]Fetching 3 files:  67%|██████▋   | 2/3 [00:11<00:04,  4.65s/it]Fetching 3 files: 100%|██████████| 3/3 [00:11<00:00,  3.74s/it]
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:01,  1.19it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:01<00:00,  1.20it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:01<00:00,  1.77it/s]
+[PROFILE] profiling attention/MLP latency...
+[Profiling] Profiling model on device: cuda:0...
+[Profiling] Detected: heads=32, kv_heads=8, head_dim=128
+[Profiling] Starting measurement loop...
+[Profiling] Done. c_1=0.149924, c_2=7.624479e-05, c_3=0.569470
+seq_lengths = [1000, 2000, 3000, 4000, 5000, 6000, 7000, 8000, 9000, 10000, 11000, 12000, 13000, 14000, 15000, 16000, 17000, 18000, 19000, 20000, 21000, 22000, 23000, 24000, 25000]
+attn_times = [0.7396416127681732, 0.7623615980148315, 0.8085472047328949, 0.8704255938529968, 0.921641594171524, 1.0063167989253998, 1.0734944224357605, 1.1509664177894592, 1.2349312067031861, 1.3149215817451476, 1.3857983946800232, 1.4647455930709838, 1.5437280058860778, 1.6237311959266663, 1.7168416023254394, 1.7946367979049682, 1.8691936135292053, 1.9249055981636047, 2.021340775489807, 2.100380802154541, 2.1853055715560914, 2.251196837425232, 2.3439200162887572, 2.410428786277771, 2.496892786026001]
+mlp_times = [0.15165440142154693, 0.15137279778718948, 0.14962879866361617, 0.15195840001106262, 0.15121600180864334, 0.14937919825315477, 0.14815039783716202, 0.1505248010158539, 0.14841279834508897, 0.14792319834232331, 0.14909440279006958, 0.1479296013712883, 0.15228800028562545, 0.14915840029716493, 0.15070399940013884, 0.14957760125398636, 0.14783040136098863, 0.14938559979200364, 0.15036479979753495, 0.1494271993637085, 0.1467680037021637, 0.1532352015376091, 0.1490495979785919, 0.15107520073652267, 0.15199359953403474]
+Generating train split:   0%|          | 0/30 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 30/30 [00:00<00:00, 2677.56 examples/s]
+[DATA] 1 prompts from aime24
+[1/1] generating (max 96 tok)...
+[Knapspec] New skip set [0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+skips 6 attn_skips 5 mlp_skips 1 best_cos_avg 0.9961 best_alpha 1.0000 best_tpt 0.0425 past_len 195
+[OPT STATS] Duration: 2.0924s
+[OPT STATS] Total Forward Branches: 4699
+[OPT STATS] g[-1] entries: 91
+[OPT STATS] Avg g entries per layer: 67.46
+    1 windows measured in 96.2s
+[DONE] 1 windows -> knapspec_rerank/out/smoke_qwen3_4b.jsonl

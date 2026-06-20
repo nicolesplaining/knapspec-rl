@@ -1,0 +1,113 @@
+2026-06-20 07:01:57.941524: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-06-20 07:01:57.953919: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:467] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1781938917.968704    5342 cuda_dnn.cc:8579] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1781938917.973325    5342 cuda_blas.cc:1407] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+W0000 00:00:1781938917.984718    5342 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1781938917.984737    5342 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1781938917.984739    5342 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1781938917.984740    5342 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+2026-06-20 07:01:57.987875: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX512F AVX512_VNNI AVX512_BF16 AVX512_FP16 AVX_VNNI, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+[ENV] device=cuda, dtype=torch.float16
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:00<00:02,  1.57it/s]Loading checkpoint shards:  40%|████      | 2/5 [00:01<00:01,  1.57it/s]Loading checkpoint shards:  60%|██████    | 3/5 [00:01<00:01,  1.57it/s]Loading checkpoint shards:  80%|████████  | 4/5 [00:02<00:00,  1.71it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:02<00:00,  2.25it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:02<00:00,  1.92it/s]
+[PROFILE] profiling attention/MLP latency...
+[Profiling] Profiling model on device: cuda:0...
+[Profiling] Detected: heads=32, kv_heads=8, head_dim=128
+[Profiling] Starting measurement loop...
+[Profiling] Done. c_1=0.203932, c_2=7.794770e-05, c_3=0.348216
+seq_lengths = [1000, 2000, 3000, 4000, 5000, 6000, 7000, 8000, 9000, 10000, 11000, 12000, 13000, 14000, 15000, 16000, 17000, 18000, 19000, 20000, 21000, 22000, 23000, 24000, 25000]
+attn_times = [0.448310399055481, 0.5054624050855636, 0.5850336015224457, 0.65210240483284, 0.7332800030708313, 0.8066751956939697, 0.8928863942623139, 0.9668031930923462, 1.0461279988288879, 1.1233376145362854, 1.203984010219574, 1.28231680393219, 1.3659296035766602, 1.4319647908210755, 1.5236543893814087, 1.6000192046165467, 1.6706944108009338, 1.7498815894126891, 1.8280255913734436, 1.9095679879188538, 1.9904831886291503, 2.064239978790283, 2.1379520177841185, 2.2239327907562254, 2.295728015899658]
+mlp_times = [0.20410559922456742, 0.20341439992189408, 0.2044319987297058, 0.20337600111961365, 0.20324479937553405, 0.2047648012638092, 0.20354879945516585, 0.20538880228996276, 0.2037695974111557, 0.20334720015525817, 0.20322559773921967, 0.20386559814214705, 0.20390719920396805, 0.2039711982011795, 0.20351359844207764, 0.20477119982242584, 0.20380799770355223, 0.20416320115327835, 0.20382720082998276, 0.20394880026578904, 0.20460159927606583, 0.20385920107364655, 0.20432000011205673, 0.20328959822654724, 0.20383360087871552]
+[DATA] 3 govreport prompts (~8000 tok each)
+[1/3] generating (max 450 tok)...
+[Knapspec] New skip set [0, 0, 0, 1, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+skips 15 attn_skips 11 mlp_skips 4 best_cos_avg 0.9751 best_alpha 1.0000 best_tpt 0.0318 past_len 8009
+[OPT STATS] Duration: 2.4425s
+[OPT STATS] Total Forward Branches: 5631
+[OPT STATS] g[-1] entries: 109
+[OPT STATS] Avg g entries per layer: 80.85
+  [window] ctx=8009 ncand=24/109
+[Knapspec] New skip set [0, 0, 0, 0, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 1, 1, 1, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+skips 12 attn_skips 7 mlp_skips 5 best_cos_avg 0.9950 best_alpha 1.0000 best_tpt 0.0284 past_len 8126
+[OPT STATS] Duration: 1.0591s
+[OPT STATS] Total Forward Branches: 5635
+[OPT STATS] g[-1] entries: 109
+[OPT STATS] Avg g entries per layer: 80.90
+  [window] ctx=8126 ncand=24/109
+[Knapspec] New skip set [0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+skips 11 attn_skips 6 mlp_skips 5 best_cos_avg 0.9887 best_alpha 1.0000 best_tpt 0.0274 past_len 8254
+[OPT STATS] Duration: 1.3205s
+[OPT STATS] Total Forward Branches: 5631
+[OPT STATS] g[-1] entries: 109
+[OPT STATS] Avg g entries per layer: 80.85
+  [window] ctx=8254 ncand=24/109
+[Knapspec] New skip set [0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0, 0, 0]
+skips 30 attn_skips 19 mlp_skips 11 best_cos_avg 0.9219 best_alpha 0.8667 best_tpt 0.0299 past_len 8353
+[OPT STATS] Duration: 1.1951s
+[OPT STATS] Total Forward Branches: 5634
+[OPT STATS] g[-1] entries: 109
+[OPT STATS] Avg g entries per layer: 80.89
+  [window] ctx=8353 ncand=24/109
+    4 windows measured in 350.9s
+[2/3] generating (max 450 tok)...
+[Knapspec] New skip set [0, 0, 0, 0, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0]
+skips 20 attn_skips 12 mlp_skips 8 best_cos_avg 0.9589 best_alpha 0.8421 best_tpt 0.0258 past_len 7999
+[OPT STATS] Duration: 1.3315s
+[OPT STATS] Total Forward Branches: 5630
+[OPT STATS] g[-1] entries: 109
+[OPT STATS] Avg g entries per layer: 80.83
+  [window] ctx=7999 ncand=24/109
+[Knapspec] New skip set [0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0]
+skips 18 attn_skips 14 mlp_skips 4 best_cos_avg 0.9040 best_alpha 0.8095 best_tpt 0.0255 past_len 8136
+[OPT STATS] Duration: 1.4142s
+[OPT STATS] Total Forward Branches: 5630
+[OPT STATS] g[-1] entries: 109
+[OPT STATS] Avg g entries per layer: 80.83
+  [window] ctx=8136 ncand=24/109
+[Knapspec] New skip set [0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0]
+skips 20 attn_skips 13 mlp_skips 7 best_cos_avg 0.9196 best_alpha 0.9048 best_tpt 0.0271 past_len 8248
+[OPT STATS] Duration: 1.3575s
+[OPT STATS] Total Forward Branches: 5632
+[OPT STATS] g[-1] entries: 109
+[OPT STATS] Avg g entries per layer: 80.86
+  [window] ctx=8248 ncand=24/109
+[Knapspec] New skip set [0, 0, 0, 1, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+skips 11 attn_skips 6 mlp_skips 5 best_cos_avg 0.9906 best_alpha 1.0000 best_tpt 0.0272 past_len 8358
+[OPT STATS] Duration: 0.9996s
+[OPT STATS] Total Forward Branches: 5636
+[OPT STATS] g[-1] entries: 109
+[OPT STATS] Avg g entries per layer: 80.92
+  [window] ctx=8358 ncand=24/109
+    4 windows measured in 377.7s
+[3/3] generating (max 450 tok)...
+[Knapspec] New skip set [0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0]
+skips 26 attn_skips 16 mlp_skips 10 best_cos_avg 0.9508 best_alpha 0.8500 best_tpt 0.0280 past_len 8003
+[OPT STATS] Duration: 1.3624s
+[OPT STATS] Total Forward Branches: 5630
+[OPT STATS] g[-1] entries: 109
+[OPT STATS] Avg g entries per layer: 80.83
+  [window] ctx=8003 ncand=24/109
+[Knapspec] New skip set [0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+skips 7 attn_skips 6 mlp_skips 1 best_cos_avg 0.9938 best_alpha 1.0000 best_tpt 0.0271 past_len 8102
+[OPT STATS] Duration: 1.3156s
+[OPT STATS] Total Forward Branches: 5630
+[OPT STATS] g[-1] entries: 109
+[OPT STATS] Avg g entries per layer: 80.83
+  [window] ctx=8102 ncand=24/109
+[Knapspec] New skip set [0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+skips 15 attn_skips 10 mlp_skips 5 best_cos_avg 0.9838 best_alpha 1.0000 best_tpt 0.0306 past_len 8257
+[OPT STATS] Duration: 1.7429s
+[OPT STATS] Total Forward Branches: 5629
+[OPT STATS] g[-1] entries: 109
+[OPT STATS] Avg g entries per layer: 80.82
+  [window] ctx=8257 ncand=23/109
+[Knapspec] New skip set [0, 0, 1, 0, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 1, 1, 1, 0, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0]
+skips 29 attn_skips 16 mlp_skips 13 best_cos_avg 0.9401 best_alpha 0.7500 best_tpt 0.0257 past_len 8373
+[OPT STATS] Duration: 1.0501s
+[OPT STATS] Total Forward Branches: 5631
+[OPT STATS] g[-1] entries: 109
+[OPT STATS] Avg g entries per layer: 80.85
+  [window] ctx=8373 ncand=24/109
+    4 windows measured in 340.4s
+[DONE] 12 windows -> knapspec_rerank/out/diag_qwen3_8b_govreport8k.jsonl

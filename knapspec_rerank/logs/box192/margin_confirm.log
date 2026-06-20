@@ -1,0 +1,28 @@
+##### CONFIRM: margin 0.10, 24 prompts #####
+[SELECTOR] margin=0.1
+  prompt50: baseline  18.44  reranker  19.07 tok/s  speedup  +3.4%  identical_output=True
+  prompt51: baseline  19.18  reranker  19.18 tok/s  speedup  +0.0%  identical_output=True
+  prompt52: baseline  20.15  reranker  20.13 tok/s  speedup  -0.1%  identical_output=True
+  prompt53: baseline  20.00  reranker  20.32 tok/s  speedup  +1.6%  identical_output=True
+  prompt54: baseline  19.20  reranker  19.64 tok/s  speedup  +2.3%  identical_output=True
+  prompt55: baseline  21.10  reranker  19.79 tok/s  speedup  -6.2%  identical_output=True
+  prompt56: baseline  19.47  reranker  19.41 tok/s  speedup  -0.3%  identical_output=True
+  prompt57: baseline  21.56  reranker  21.53 tok/s  speedup  -0.1%  identical_output=True
+  prompt58: baseline  18.21  reranker  18.63 tok/s  speedup  +2.3%  identical_output=True
+  prompt59: baseline  20.06  reranker  19.99 tok/s  speedup  -0.3%  identical_output=True
+  prompt60: baseline  19.22  reranker  19.36 tok/s  speedup  +0.8%  identical_output=True
+  prompt61: baseline  19.34  reranker  19.79 tok/s  speedup  +2.3%  identical_output=True
+  prompt62: baseline  18.99  reranker  18.94 tok/s  speedup  -0.3%  identical_output=True
+  prompt63: baseline  21.20  reranker  20.99 tok/s  speedup  -1.0%  identical_output=True
+  prompt64: baseline  19.44  reranker  19.01 tok/s  speedup  -2.2%  identical_output=True
+  prompt65: baseline  18.73  reranker  18.84 tok/s  speedup  +0.6%  identical_output=True
+  prompt66: baseline  21.19  reranker  20.91 tok/s  speedup  -1.3%  identical_output=True
+  prompt67: baseline  19.10  reranker  19.18 tok/s  speedup  +0.5%  identical_output=True
+  prompt68: baseline  21.93  reranker  19.33 tok/s  speedup -11.9%  identical_output=True
+  prompt69: baseline  23.25  reranker  21.57 tok/s  speedup  -7.2%  identical_output=True
+  prompt70: baseline  21.36  reranker  19.31 tok/s  speedup  -9.6%  identical_output=True
+  prompt71: baseline  19.11  reranker  19.07 tok/s  speedup  -0.2%  identical_output=True
+  prompt72: baseline  20.55  reranker  20.06 tok/s  speedup  -2.4%  identical_output=True
+  prompt73: baseline  21.08  reranker  20.85 tok/s  speedup  -1.1%  identical_output=True
+[RESULT] baseline 20.08 tok/s  ->  reranker 19.79 tok/s  = -1.4% realized speedup over 24 held-out prompts
+CONFIRM_DONE

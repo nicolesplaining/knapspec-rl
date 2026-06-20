@@ -1,0 +1,140 @@
+##### ON-POLICY TRAIN #####
+[WARM] loaded policy from knapspec_rerank/out/grpo.pkl
+[ONPOLICY] 8 training prompts, 2 rounds, G=4, horizon=64
+skips 15 attn_skips 11 mlp_skips 4 best_cos_avg 0.9751 best_alpha 1.0000 best_tpt 0.0318 past_len 8009
+skips 28 attn_skips 18 mlp_skips 10 best_cos_avg 0.8975 best_alpha 0.9412 best_tpt 0.0331 past_len 8101
+skips 13 attn_skips 9 mlp_skips 4 best_cos_avg 0.9772 best_alpha 1.0000 best_tpt 0.0297 past_len 8184
+skips 24 attn_skips 17 mlp_skips 7 best_cos_avg 0.9590 best_alpha 0.7500 best_tpt 0.0258 past_len 8242
+skips 32 attn_skips 19 mlp_skips 13 best_cos_avg 0.8939 best_alpha 0.8421 best_tpt 0.0295 past_len 8338
+  round 0 prompt 0: 450 tok, 5 groups so far
+skips 20 attn_skips 12 mlp_skips 8 best_cos_avg 0.9589 best_alpha 0.8421 best_tpt 0.0258 past_len 7999
+skips 27 attn_skips 17 mlp_skips 10 best_cos_avg 0.9036 best_alpha 0.8667 best_tpt 0.0290 past_len 8088
+skips 19 attn_skips 11 mlp_skips 8 best_cos_avg 0.9609 best_alpha 1.0000 best_tpt 0.0322 past_len 8160
+skips 14 attn_skips 7 mlp_skips 7 best_cos_avg 0.9761 best_alpha 1.0000 best_tpt 0.0285 past_len 8241
+skips 29 attn_skips 16 mlp_skips 13 best_cos_avg 0.8888 best_alpha 0.9231 best_tpt 0.0304 past_len 8303
+skips 13 attn_skips 9 mlp_skips 4 best_cos_avg 0.9887 best_alpha 1.0000 best_tpt 0.0293 past_len 8366
+  round 0 prompt 1: 450 tok, 11 groups so far
+skips 26 attn_skips 16 mlp_skips 10 best_cos_avg 0.9508 best_alpha 0.8500 best_tpt 0.0280 past_len 8003
+skips 19 attn_skips 13 mlp_skips 6 best_cos_avg 0.9707 best_alpha 1.0000 best_tpt 0.0341 past_len 8068
+skips 10 attn_skips 7 mlp_skips 3 best_cos_avg 0.9956 best_alpha 1.0000 best_tpt 0.0281 past_len 8135
+skips 29 attn_skips 18 mlp_skips 11 best_cos_avg 0.9241 best_alpha 0.9286 best_tpt 0.0322 past_len 8243
+skips 16 attn_skips 10 mlp_skips 6 best_cos_avg 0.9668 best_alpha 1.0000 best_tpt 0.0306 past_len 8324
+skips 19 attn_skips 12 mlp_skips 7 best_cos_avg 0.9762 best_alpha 1.0000 best_tpt 0.0325 past_len 8408
+  round 0 prompt 2: 450 tok, 17 groups so far
+skips 10 attn_skips 10 mlp_skips 0 best_cos_avg 0.9827 best_alpha 1.0000 best_tpt 0.0302 past_len 7995
+skips 20 attn_skips 14 mlp_skips 6 best_cos_avg 0.9616 best_alpha 0.9091 best_tpt 0.0280 past_len 8074
+skips 18 attn_skips 10 mlp_skips 8 best_cos_avg 0.9818 best_alpha 1.0000 best_tpt 0.0313 past_len 8158
+skips 8 attn_skips 7 mlp_skips 1 best_cos_avg 0.9896 best_alpha 1.0000 best_tpt 0.0276 past_len 8247
+skips 31 attn_skips 19 mlp_skips 12 best_cos_avg 0.9313 best_alpha 0.6000 best_tpt 0.0246 past_len 8313
+skips 23 attn_skips 16 mlp_skips 7 best_cos_avg 0.9702 best_alpha 0.8750 best_tpt 0.0277 past_len 8379
+  round 0 prompt 3: 450 tok, 23 groups so far
+skips 19 attn_skips 12 mlp_skips 7 best_cos_avg 0.9711 best_alpha 0.9500 best_tpt 0.0285 past_len 8001
+skips 22 attn_skips 15 mlp_skips 7 best_cos_avg 0.9744 best_alpha 0.9091 best_tpt 0.0286 past_len 8090
+skips 12 attn_skips 11 mlp_skips 1 best_cos_avg 0.9774 best_alpha 1.0000 best_tpt 0.0309 past_len 8160
+skips 25 attn_skips 17 mlp_skips 8 best_cos_avg 0.9653 best_alpha 1.0000 best_tpt 0.0392 past_len 8231
+skips 31 attn_skips 18 mlp_skips 13 best_cos_avg 0.9292 best_alpha 0.6250 best_tpt 0.0247 past_len 8327
+skips 32 attn_skips 18 mlp_skips 14 best_cos_avg 0.9141 best_alpha 0.7143 best_tpt 0.0260 past_len 8416
+  round 0 prompt 4: 450 tok, 29 groups so far
+skips 7 attn_skips 7 mlp_skips 0 best_cos_avg 0.9965 best_alpha 1.0000 best_tpt 0.0279 past_len 7998
+skips 11 attn_skips 7 mlp_skips 4 best_cos_avg 0.9928 best_alpha 1.0000 best_tpt 0.0283 past_len 8078
+skips 24 attn_skips 16 mlp_skips 8 best_cos_avg 0.9560 best_alpha 0.8182 best_tpt 0.0267 past_len 8151
+skips 25 attn_skips 16 mlp_skips 9 best_cos_avg 0.9507 best_alpha 0.8462 best_tpt 0.0274 past_len 8227
+skips 31 attn_skips 18 mlp_skips 13 best_cos_avg 0.9364 best_alpha 0.7143 best_tpt 0.0261 past_len 8292
+skips 12 attn_skips 8 mlp_skips 4 best_cos_avg 0.9913 best_alpha 1.0000 best_tpt 0.0285 past_len 8368
+skips 16 attn_skips 14 mlp_skips 2 best_cos_avg 0.9502 best_alpha 1.0000 best_tpt 0.0335 past_len 8420
+  round 0 prompt 5: 450 tok, 36 groups so far
+skips 26 attn_skips 17 mlp_skips 9 best_cos_avg 0.8804 best_alpha 0.8077 best_tpt 0.0272 past_len 8013
+skips 20 attn_skips 15 mlp_skips 5 best_cos_avg 0.9567 best_alpha 0.9231 best_tpt 0.0289 past_len 8087
+skips 19 attn_skips 12 mlp_skips 7 best_cos_avg 0.9635 best_alpha 1.0000 best_tpt 0.0330 past_len 8153
+skips 10 attn_skips 6 mlp_skips 4 best_cos_avg 0.9934 best_alpha 1.0000 best_tpt 0.0273 past_len 8225
+skips 26 attn_skips 15 mlp_skips 11 best_cos_avg 0.9814 best_alpha 0.8750 best_tpt 0.0278 past_len 8280
+skips 27 attn_skips 16 mlp_skips 11 best_cos_avg 0.9678 best_alpha 0.8750 best_tpt 0.0283 past_len 8338
+skips 30 attn_skips 16 mlp_skips 14 best_cos_avg 0.9363 best_alpha 1.0000 best_tpt 0.0390 past_len 8424
+  round 0 prompt 6: 450 tok, 43 groups so far
+skips 9 attn_skips 7 mlp_skips 2 best_cos_avg 0.9810 best_alpha 1.0000 best_tpt 0.0281 past_len 8008
+skips 8 attn_skips 4 mlp_skips 4 best_cos_avg 0.9957 best_alpha 1.0000 best_tpt 0.0262 past_len 8092
+skips 6 attn_skips 3 mlp_skips 3 best_cos_avg 0.9958 best_alpha 1.0000 best_tpt 0.0254 past_len 8163
+skips 29 attn_skips 19 mlp_skips 10 best_cos_avg 0.9418 best_alpha 0.8182 best_tpt 0.0285 past_len 8225
+skips 30 attn_skips 15 mlp_skips 15 best_cos_avg 0.9383 best_alpha 0.8000 best_tpt 0.0263 past_len 8302
+skips 18 attn_skips 12 mlp_skips 6 best_cos_avg 0.9727 best_alpha 1.0000 best_tpt 0.0324 past_len 8359
+skips 31 attn_skips 16 mlp_skips 15 best_cos_avg 0.9269 best_alpha 0.7143 best_tpt 0.0252 past_len 8424
+  round 0 prompt 7: 450 tok, 50 groups so far
+  round 0: 50 groups, mean reward 21.00 tok/s, collected in 875s
+  round 0: GRPO update done
+skips 15 attn_skips 11 mlp_skips 4 best_cos_avg 0.9751 best_alpha 1.0000 best_tpt 0.0318 past_len 8009
+skips 28 attn_skips 18 mlp_skips 10 best_cos_avg 0.8975 best_alpha 0.9412 best_tpt 0.0331 past_len 8101
+skips 13 attn_skips 9 mlp_skips 4 best_cos_avg 0.9772 best_alpha 1.0000 best_tpt 0.0297 past_len 8184
+skips 24 attn_skips 17 mlp_skips 7 best_cos_avg 0.9590 best_alpha 0.7500 best_tpt 0.0258 past_len 8242
+skips 32 attn_skips 19 mlp_skips 13 best_cos_avg 0.8939 best_alpha 0.8421 best_tpt 0.0295 past_len 8338
+  round 1 prompt 0: 450 tok, 5 groups so far
+skips 20 attn_skips 12 mlp_skips 8 best_cos_avg 0.9589 best_alpha 0.8421 best_tpt 0.0258 past_len 7999
+skips 27 attn_skips 17 mlp_skips 10 best_cos_avg 0.9036 best_alpha 0.8667 best_tpt 0.0290 past_len 8088
+skips 19 attn_skips 11 mlp_skips 8 best_cos_avg 0.9609 best_alpha 1.0000 best_tpt 0.0322 past_len 8160
+skips 14 attn_skips 7 mlp_skips 7 best_cos_avg 0.9761 best_alpha 1.0000 best_tpt 0.0285 past_len 8241
+skips 29 attn_skips 16 mlp_skips 13 best_cos_avg 0.8888 best_alpha 0.9231 best_tpt 0.0304 past_len 8303
+skips 13 attn_skips 9 mlp_skips 4 best_cos_avg 0.9887 best_alpha 1.0000 best_tpt 0.0293 past_len 8366
+  round 1 prompt 1: 450 tok, 11 groups so far
+skips 26 attn_skips 16 mlp_skips 10 best_cos_avg 0.9508 best_alpha 0.8500 best_tpt 0.0280 past_len 8003
+skips 19 attn_skips 13 mlp_skips 6 best_cos_avg 0.9707 best_alpha 1.0000 best_tpt 0.0341 past_len 8068
+skips 10 attn_skips 7 mlp_skips 3 best_cos_avg 0.9956 best_alpha 1.0000 best_tpt 0.0281 past_len 8135
+skips 29 attn_skips 18 mlp_skips 11 best_cos_avg 0.9241 best_alpha 0.9286 best_tpt 0.0322 past_len 8243
+skips 16 attn_skips 10 mlp_skips 6 best_cos_avg 0.9668 best_alpha 1.0000 best_tpt 0.0306 past_len 8324
+skips 19 attn_skips 12 mlp_skips 7 best_cos_avg 0.9762 best_alpha 1.0000 best_tpt 0.0325 past_len 8408
+  round 1 prompt 2: 450 tok, 17 groups so far
+skips 10 attn_skips 10 mlp_skips 0 best_cos_avg 0.9827 best_alpha 1.0000 best_tpt 0.0302 past_len 7995
+skips 20 attn_skips 14 mlp_skips 6 best_cos_avg 0.9616 best_alpha 0.9091 best_tpt 0.0280 past_len 8074
+skips 18 attn_skips 10 mlp_skips 8 best_cos_avg 0.9818 best_alpha 1.0000 best_tpt 0.0313 past_len 8158
+skips 8 attn_skips 7 mlp_skips 1 best_cos_avg 0.9896 best_alpha 1.0000 best_tpt 0.0276 past_len 8247
+skips 31 attn_skips 19 mlp_skips 12 best_cos_avg 0.9313 best_alpha 0.6000 best_tpt 0.0246 past_len 8313
+skips 23 attn_skips 16 mlp_skips 7 best_cos_avg 0.9702 best_alpha 0.8750 best_tpt 0.0277 past_len 8379
+  round 1 prompt 3: 450 tok, 23 groups so far
+skips 19 attn_skips 12 mlp_skips 7 best_cos_avg 0.9711 best_alpha 0.9500 best_tpt 0.0285 past_len 8001
+skips 22 attn_skips 15 mlp_skips 7 best_cos_avg 0.9744 best_alpha 0.9091 best_tpt 0.0286 past_len 8090
+skips 12 attn_skips 11 mlp_skips 1 best_cos_avg 0.9774 best_alpha 1.0000 best_tpt 0.0309 past_len 8160
+skips 25 attn_skips 17 mlp_skips 8 best_cos_avg 0.9653 best_alpha 1.0000 best_tpt 0.0392 past_len 8231
+skips 31 attn_skips 18 mlp_skips 13 best_cos_avg 0.9292 best_alpha 0.6250 best_tpt 0.0247 past_len 8327
+skips 32 attn_skips 18 mlp_skips 14 best_cos_avg 0.9141 best_alpha 0.7143 best_tpt 0.0260 past_len 8416
+  round 1 prompt 4: 450 tok, 29 groups so far
+skips 7 attn_skips 7 mlp_skips 0 best_cos_avg 0.9965 best_alpha 1.0000 best_tpt 0.0279 past_len 7998
+skips 11 attn_skips 7 mlp_skips 4 best_cos_avg 0.9928 best_alpha 1.0000 best_tpt 0.0283 past_len 8078
+skips 24 attn_skips 16 mlp_skips 8 best_cos_avg 0.9560 best_alpha 0.8182 best_tpt 0.0267 past_len 8151
+skips 25 attn_skips 16 mlp_skips 9 best_cos_avg 0.9507 best_alpha 0.8462 best_tpt 0.0274 past_len 8227
+skips 31 attn_skips 18 mlp_skips 13 best_cos_avg 0.9364 best_alpha 0.7143 best_tpt 0.0261 past_len 8292
+skips 12 attn_skips 8 mlp_skips 4 best_cos_avg 0.9913 best_alpha 1.0000 best_tpt 0.0285 past_len 8368
+skips 16 attn_skips 14 mlp_skips 2 best_cos_avg 0.9502 best_alpha 1.0000 best_tpt 0.0335 past_len 8420
+  round 1 prompt 5: 450 tok, 36 groups so far
+skips 26 attn_skips 17 mlp_skips 9 best_cos_avg 0.8804 best_alpha 0.8077 best_tpt 0.0272 past_len 8013
+skips 20 attn_skips 15 mlp_skips 5 best_cos_avg 0.9567 best_alpha 0.9231 best_tpt 0.0289 past_len 8087
+skips 19 attn_skips 12 mlp_skips 7 best_cos_avg 0.9635 best_alpha 1.0000 best_tpt 0.0330 past_len 8153
+skips 10 attn_skips 6 mlp_skips 4 best_cos_avg 0.9934 best_alpha 1.0000 best_tpt 0.0273 past_len 8225
+skips 26 attn_skips 15 mlp_skips 11 best_cos_avg 0.9814 best_alpha 0.8750 best_tpt 0.0278 past_len 8280
+skips 27 attn_skips 16 mlp_skips 11 best_cos_avg 0.9678 best_alpha 0.8750 best_tpt 0.0283 past_len 8338
+skips 30 attn_skips 16 mlp_skips 14 best_cos_avg 0.9363 best_alpha 1.0000 best_tpt 0.0390 past_len 8424
+  round 1 prompt 6: 450 tok, 43 groups so far
+skips 9 attn_skips 7 mlp_skips 2 best_cos_avg 0.9810 best_alpha 1.0000 best_tpt 0.0281 past_len 8008
+skips 8 attn_skips 4 mlp_skips 4 best_cos_avg 0.9957 best_alpha 1.0000 best_tpt 0.0262 past_len 8092
+skips 6 attn_skips 3 mlp_skips 3 best_cos_avg 0.9958 best_alpha 1.0000 best_tpt 0.0254 past_len 8163
+skips 29 attn_skips 19 mlp_skips 10 best_cos_avg 0.9418 best_alpha 0.8182 best_tpt 0.0285 past_len 8225
+skips 30 attn_skips 15 mlp_skips 15 best_cos_avg 0.9383 best_alpha 0.8000 best_tpt 0.0263 past_len 8302
+skips 18 attn_skips 12 mlp_skips 6 best_cos_avg 0.9727 best_alpha 1.0000 best_tpt 0.0324 past_len 8359
+skips 31 attn_skips 16 mlp_skips 15 best_cos_avg 0.9269 best_alpha 0.7143 best_tpt 0.0252 past_len 8424
+  round 1 prompt 7: 450 tok, 50 groups so far
+  round 1: 50 groups, mean reward 20.89 tok/s, collected in 878s
+  round 1: GRPO update done
+[SAVE] knapspec_rerank/out/onpolicy.pkl
+##### ON-POLICY REALIZED #####
+[SELECTOR] margin=0.0
+  prompt50: baseline  16.55  reranker  16.40 tok/s  speedup  -0.9%  identical_output=True
+  prompt51: baseline  16.89  reranker  15.13 tok/s  speedup -10.4%  identical_output=True
+  prompt52: baseline  16.06  reranker  14.69 tok/s  speedup  -8.5%  identical_output=True
+  prompt53: baseline  16.65  reranker  14.60 tok/s  speedup -12.3%  identical_output=False
+  prompt54: baseline  16.08  reranker  15.29 tok/s  speedup  -4.9%  identical_output=True
+  prompt55: baseline  17.18  reranker  16.24 tok/s  speedup  -5.5%  identical_output=True
+  prompt56: baseline  13.24  reranker  14.31 tok/s  speedup  +8.1%  identical_output=True
+  prompt57: baseline  17.29  reranker  16.41 tok/s  speedup  -5.1%  identical_output=True
+  prompt58: baseline  15.32  reranker  15.27 tok/s  speedup  -0.3%  identical_output=True
+  prompt59: baseline  16.58  reranker  15.41 tok/s  speedup  -7.0%  identical_output=True
+  prompt60: baseline  17.14  reranker  14.95 tok/s  speedup -12.8%  identical_output=True
+  prompt61: baseline  16.12  reranker  15.52 tok/s  speedup  -3.7%  identical_output=True
+[RESULT] baseline 16.26 tok/s  ->  reranker 15.35 tok/s  = -5.6% realized speedup over 12 held-out prompts
+ONPOLICY_ALL_DONE

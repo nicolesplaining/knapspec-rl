@@ -1,0 +1,59 @@
+/usr/lib/python3/dist-packages/scipy/__init__.py:146: UserWarning: A NumPy version >=1.17.3 and <1.25.0 is required for this version of SciPy (detected version 1.26.4
+  warnings.warn(f"A NumPy version >={np_minversion} and <{np_maxversion}"
+2026-06-20 04:29:35.851909: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-06-20 04:29:35.871884: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:467] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1781929775.896362    4103 cuda_dnn.cc:8579] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1781929775.904217    4103 cuda_blas.cc:1407] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+W0000 00:00:1781929775.923155    4103 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1781929775.923184    4103 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1781929775.923189    4103 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1781929775.923192    4103 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+2026-06-20 04:29:35.928691: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX512F AVX512_VNNI AVX512_BF16 AVX512_FP16 AVX_VNNI, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+[ENV] device=cuda, device_map=auto, dtype=torch.float16
+[CFG] strategy=knapspec, start_idx=0, end_idx=None, num_samples=1
+[GEN] temperature=0.0, top_k=50, top_p=1.0, sample=False
+[MODEL] id='Qwen/Qwen3-4B'
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:01,  1.52it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:01<00:00,  1.52it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:01<00:00,  2.25it/s]
+[GPU] Memory allocated: 7.49 GB
+[GPU] Memory reserved: 7.63 GB
+[DATA] Loading mmlu_pro dataset...
+[DATA] MMLU-Pro advanced reasoning/knowledge dataset - multiple_choice
+Generating test split:   0%|          | 0/12032 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 12032/12032 [00:00<00:00, 127374.40 examples/s]
+Generating validation split:   0%|          | 0/70 [00:00<?, ? examples/s]Generating validation split: 100%|██████████| 70/70 [00:00<00:00, 8813.68 examples/s]
+[DATA] Sliced to 1 examples (original indices 0 to 1)
+[DATA] Loaded 1 examples
+Running profiling to determine C1, C2, C3...
+[Profiling] Profiling model on device: cuda:0...
+[Profiling] Detected: heads=32, kv_heads=8, head_dim=128
+[Profiling] Starting measurement loop...
+[Profiling] Done. c_1=0.128068, c_2=7.379480e-05, c_3=0.432597
+seq_lengths = [1000, 2000, 3000, 4000, 5000, 6000, 7000, 8000, 9000, 10000, 11000, 12000, 13000, 14000, 15000, 16000, 17000, 18000, 19000, 20000, 21000, 22000, 23000, 24000, 25000]
+attn_times = [0.8126783967018127, 0.6529343962669373, 0.5941568076610565, 0.6730783998966217, 0.7384191989898682, 0.820223993062973, 0.9018207907676696, 0.9635104060173034, 1.0593919992446899, 1.1455104112625123, 1.2040447831153869, 1.290723204612732, 1.3632607936859131, 1.4414144158363342, 1.5325216054916382, 1.6005696177482605, 1.6786368131637572, 1.7624031901359558, 1.8411903977394104, 1.9319679975509643, 1.9958079934120179, 2.077897620201111, 2.149126386642456, 2.250582385063171, 2.316364789009094]
+mlp_times = [0.17151039987802505, 0.12666239738464355, 0.12578559964895247, 0.1266111984848976, 0.12605120092630387, 0.12507520243525505, 0.12558399885892868, 0.1262335993349552, 0.1270399995148182, 0.12604800015687942, 0.1270751990377903, 0.12699839994311332, 0.12555840164422988, 0.12552640065550805, 0.12548480033874512, 0.12623679861426354, 0.12622080072760583, 0.1270335979759693, 0.1264415994286537, 0.12710400223731994, 0.12535040006041526, 0.12642559930682182, 0.1265632003545761, 0.1271359995007515, 0.12593599930405616]
+Profiling complete: C1=0.12806771183013915, C2=7.379479618255908e-05, C3=0.4325971213579177
+
+========================================
+Running Strategy: knapspec
+========================================
+
+[knapspec] SAMPLE 1/1
+[Knapspec] New skip set [0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 1, 0, 0, 0, 1, 1, 1, 0, 1, 0, 1, 0, 1, 1, 0, 0, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0]
+skips 28 attn_skips 18 mlp_skips 10 best_cos_avg 0.8241 best_alpha 0.8148 best_tpt 0.0573 past_len 164
+[OPT STATS] Duration: 1.4109s
+[OPT STATS] Total Forward Branches: 3753
+[OPT STATS] g[-1] entries: 73
+[OPT STATS] Avg g entries per layer: 53.89
+Average Skip_num 28.0
+[TIMING] Draft: 3.089s (51.3%)
+[TIMING] Verify: 1.525s (25.3%)
+[TIMING] Optimization: 1.412s (23.4%)
+[TIMING] D+V+O measured: 6.026s / Total: 6.133s
+[METRICS] 200 tokens, 32.6 tok/s, acc_rate: 0.680
+[TIMING] D:51.3% V:25.3% O:23.4%
+[SAVE] bench_out/results_20260620_042945_knapspec_Qwen_Qwen3-4B_mmlu_pro_0.json
+[knapspec SUMMARY] 32.6 tok/s avg, 32.6 tok/s avg(micro), 200.0 tokens avg, 0.680 acc rate, 0.0145 tpl
+[TIMING AVG] Draft: 3.0891s (51.3%) | Verify: 1.5250s (25.3%) | Optimize: 1.4120s (23.4%)
+[DONE ALL]
+
