@@ -272,6 +272,36 @@ class Knapspec:
         best_cos = best_sims[2 * self.L, best_j].item()
         self.skip_set = all_skip_sets[best_idx]
 
+        # --- Optional candidate-capture hook (inert unless a callback is set) ---
+        # External experiments (e.g. reward-based reranking) can inspect the FULL
+        # top-k candidate set the DP produced, not just the proxy top-1. Attaching
+        # `candidate_callback` does not change any decoding behavior; the chosen
+        # skip_set above is still the proxy argmax.
+        _cap_cb = getattr(self, "candidate_callback", None)
+        if _cap_cb is not None:
+            candidates = []
+            for idx, j in enumerate(valid_js):
+                ss = all_skip_sets[idx]
+                # best achievable proxy TPT for this candidate over draft lengths d
+                c_tpt, c_d = -1.0, 0
+                for d in range(18):
+                    tpt = self.TPT(idx, d, alpha_list, ss, t_attn, t_mlp)
+                    if tpt > c_tpt:
+                        c_tpt, c_d = tpt, d
+                candidates.append({
+                    "skip_set": list(ss),
+                    "skip_count": int(sum(ss)),
+                    "n_attn_skip": int(sum(ss[0::2])),
+                    "n_mlp_skip": int(sum(ss[1::2])),
+                    "alpha": float(alpha_list[idx]),
+                    "cos_avg": float(best_sims[2 * self.L, j].item() / opt_num),
+                    "pred_tpt": float(c_tpt),
+                    "pred_draft_len": int(c_d),
+                    "budget_bin": int(j),
+                    "is_proxy_top1": bool(idx == best_idx),
+                })
+            _cap_cb(candidates)
+
         # Housekeeping
         self.is_prefill_stage = False
         self.clear_cached_hidden_states()

@@ -29,6 +29,13 @@ class DatasetFormat:
     BOOKSUM: str = "booksum"
     GPQA: str = "gpqa"
     MMLU_PRO: str = "mmlu_pro"
+    # Referenced in get_dataset()'s dispatch chain but previously undefined,
+    # which raised AttributeError before reaching later branches (e.g. mmlu_pro).
+    CODEFORCES: str = "codeforces"
+    CUSTOM_JSONL: str = "custom_jsonl"
+    SPEC_BENCH: str = "specbench"
+    CNN_DM_SUMMARIZATION: str = "cnn_dm"
+    GSM8K: str = "gsm8k"
 
 
 AIME24_DEFAULT_TEMPLATE = (

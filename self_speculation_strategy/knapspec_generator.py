@@ -1,4 +1,5 @@
 # knapspec_generator.py
+import json
 import time
 from dataclasses import dataclass
 from typing import List, Optional, Tuple
@@ -81,6 +82,18 @@ class KnapspecGenerator:
 
         total_start_time = time.perf_counter()
         while len(output_ids) < max_new_tokens:
+            # --- KnapSpec-R1 contextual mode selection (inert unless a
+            # controller is attached). Picks gamma/threshold for THIS round
+            # before num_speculations is computed from self.gamma. ---
+            ctrl = getattr(self, "r1_controller", None)
+            if ctrl is not None and past_key_values is not None:
+                ctx_len = past_key_values[0][0].shape[2]
+                hist = getattr(self, "_r1_hist", None)
+                recent_acc = (sum(hist["acc"][-10:]) / len(hist["acc"][-10:])) if hist and hist["acc"] else 0.0
+                mode = ctrl.select(context_length=ctx_len, recent_acc=recent_acc)
+                self.gamma = int(mode.gamma)
+                self.threshold = float(mode.threshold)
+
             num_speculations = min(self.gamma, max_new_tokens - len(output_ids) - 1)
             prev_len = len(output_ids)
             (
@@ -205,6 +218,21 @@ class KnapspecGenerator:
                 0,
                 0,
             )
+
+        # --- KnapSpec-R1 per-round instrumentation (inert unless r1_log is set) ---
+        r1_on = getattr(self, "r1_log", None) is not None
+        if r1_on:
+            if torch.cuda.is_available():
+                torch.cuda.synchronize()
+            r1_round_start = time.perf_counter()
+            r1_ctx_len = past_key_values[0][0].shape[2] if past_key_values is not None else 0
+            if not hasattr(self, "_r1_hist"):
+                self._r1_hist = {"acc": [], "rew": [], "rej_streak": 0}
+            hist = self._r1_hist
+            K = 10
+            recent_acc = (sum(hist["acc"][-K:]) / len(hist["acc"][-K:])) if hist["acc"] else 0.0
+            recent_tps = (sum(hist["rew"][-K:]) / len(hist["rew"][-K:])) if hist["rew"] else 0.0
+            recent_rej_streak = hist["rej_streak"]
 
         # accumulate_steps = 10
         accumulate_steps = 5
@@ -337,6 +365,51 @@ class KnapspecGenerator:
         verify_end = time.perf_counter()
         self.total_verify_time += (verify_end - verify_start)
         self.total_accepted_length += len(accepted_tokens)
+
+        # --- KnapSpec-R1 per-round logging ---
+        if r1_on:
+            if torch.cuda.is_available():
+                torch.cuda.synchronize()
+            round_total = time.perf_counter() - r1_round_start
+            draft_dt = draft_end - draft_start
+            verify_dt = verify_end - verify_start
+            n_drafted = len(draft_output_ids)
+            n_accepted = len(accepted_tokens)
+            n_rejected = max(0, n_drafted - number_of_matches)
+            acc_rate = (number_of_matches / n_drafted) if n_drafted > 0 else 0.0
+            reward = (n_accepted / round_total) if round_total > 0 else 0.0
+            meta = getattr(self, "r1_meta", {}) or {}
+            row = {
+                "prompt_id": meta.get("prompt_id"),
+                "mode": meta.get("mode"),
+                "knapspec_default_mode": meta.get("default_mode"),
+                "window_id": self.step_count,
+                # pre-decision context features
+                "context_length": int(r1_ctx_len),
+                "generated_length": len(output_ids),
+                "recent_acceptance_rate": round(recent_acc, 4),
+                "recent_tokens_per_second": round(recent_tps, 3),
+                "recent_rejection_streak": recent_rej_streak,
+                # action
+                "draft_length": int(self.gamma),
+                "exit_threshold": float(self.threshold),
+                # outcome
+                "num_drafted_tokens": n_drafted,
+                "num_accepted_tokens": n_accepted,
+                "num_rejected_tokens": n_rejected,
+                "acceptance_rate": round(acc_rate, 4),
+                "draft_latency": round(draft_dt, 6),
+                "verify_latency": round(verify_dt, 6),
+                "total_latency": round(round_total, 6),
+                "accepted_tokens_per_second": round(reward, 3),
+                "reward": round(reward, 3),
+            }
+            with open(self.r1_log, "a", encoding="utf-8") as fh:
+                fh.write(json.dumps(row) + "\n")
+            # update rolling history (post-decision)
+            self._r1_hist["acc"].append(acc_rate)
+            self._r1_hist["rew"].append(reward)
+            self._r1_hist["rej_streak"] = (recent_rej_streak + 1) if n_rejected > 0 else 0
 
 
         if accumulate_phase:
